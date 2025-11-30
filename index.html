@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>منصة الألعاب التعليمية</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Tahoma', Arial;
+  background: linear-gradient(120deg, #c1f0f6, #ffecd2);
+  background-size: 400% 400%;
+  animation: bgMove 20s ease infinite;
+}
+
+@keyframes bgMove {
+  0% { background-position:0% 50%; }
+  50% { background-position:100% 50%; }
+  100% { background-position:0% 50%; }
+}
+
+header {
+  background: #ff9800;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  font-size: 26px;
+  border-bottom: 5px solid #fff176;
+}
+
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  padding: 20px;
+  gap: 18px;
+}
+
+.game-card {
+  background: white;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.12);
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.game-card:hover {
+  transform: translateY(-7px) scale(1.05);
+}
+
+.icon {
+  font-size: 50px;
+  padding: 20px;
+}
+
+.title {
+  background: #03a9f4;
+  color: white;
+  padding: 10px;
+  border-radius: 0 0 18px 18px;
+  font-size: 14px;
+}
+
+.viewer {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+.viewer-box {
+  width: 92%;
+  height: 86%;
+  background: white;
+  border-radius: 12px;
+  position: relative;
+}
+
+.viewer-box iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  background: red;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>🎮 منصتي التعليمية 🎨</header>
+
+<div class="games-grid">
+
+<div class="game-card" onclick="openGame('https://www.canva.com/design/DAG5bFwWLug/O-ECcEhd3GZA_inxMAXOzg/view?embed')">
+<div class="icon">✖️</div><div class="title">مضاعفات العدد 2</div></div>
+
+<div class="game-card" onclick="openGame('https://www.canva.com/design/DAG43nvFpBs/OVwf2gcRVQDGIrPbEvejmw/view?embed')">
+<div class="icon">➕</div><div class="title">الأعداد التفاعلية</div></div>
+
+<div class="game-card" onclick="openGame('https://www.canva.com/design/DAG4LeI7uZ8/l_abGzVKoywaEWj_saGozg/view?embed')">
+<div class="icon">⚖️</div><div class="title">مقارنة الأوزان</div></div>
+
+<div class="game-card" onclick="openGame('https://www.canva.com/design/DAG3trECCqs/hTKIFMoBs50Fua1qncL1yA/view?embed')">
+<div class="icon">💵</div><div class="title">النقود العمانية</div></div>
+
+<div class="game-card" onclick="openGame('https://www.canva.com/design/DAG1g-KITq4/736-5oc49X2pBZ-iwEP92g/view?embed')">
+<div class="icon">🔺</div><div class="title">الهندسة</div></div>
+
+<div class="game-card" onclick="openGame('https://www.canva.com/design/DAGy-kpOP10/W2t-wnboIqHEf4qT-mQyJQ/view?embed')">
+<div class="icon">🎣</div><div class="title">صيد الأعداد</div></div>
+
+<div class="game-card" onclick="openGame('https://www.canva.com/design/DAG0ZBMWJhY/ubeTicc0rE14XnzzOjd2Xg/view?embed')">
+<div class="icon">🚀</div><div class="title">اللعبة الفضائية</div></div>
+
+<div class="game-card" onclick="openGame('https://learningapps.org/watch?v=p67hm5bgc25')">
+<div class="icon">🎯</div><div class="title">نشاط 1</div></div>
+
+<div class="game-card" onclick="openGame('https://learningapps.org/watch?v=p4sz0jfek25')">
+<div class="icon">🎮</div><div class="title">نشاط 2</div></div>
+
+</div>
+
+<div class="viewer" id="viewer">
+  <div class="viewer-box">
+    <button class="close" onclick="closeGame()">إغلاق</button>
+    <iframe id="iframe"></iframe>
+  </div>
+</div>
+
+<script>
+function openGame(url) {
+  document.getElementById("viewer").style.display = "flex";
+  document.getElementById("iframe").src = url;
+}
+function closeGame() {
+  document.getElementById("viewer").style.display = "none";
+  document.getElementById("iframe").src = "";
+}
+</script>
+
+</body>
+</html>
